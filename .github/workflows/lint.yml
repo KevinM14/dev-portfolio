@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+      - name: Test aegis-assistant
+        working-directory: aegis-assistant/backend
+        run: pip install -r requirements.txt && pytest -q
+      - name: Test review-hub
+        working-directory: review-hub
+        run: pip install -r requirements.txt && pytest -q
+      - name: Test whispervale
+        working-directory: whispervale/server
+        run: pip install -r requirements.txt && pytest -q
+
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check
+        run: find docs tests lantern-and-ladle crew-attendance-pwa -name "*.js" -o -name "*.mjs" | xargs -n1 node --check
+      - name: Test the portfolio demos
+        run: node --test tests/*.test.mjs
+      - name: Test lantern-and-ladle
+        working-directory: lantern-and-ladle
+        run: node --test
+      - name: Test crew-attendance-pwa
+        working-directory: crew-attendance-pwa
+        run: node --test
+
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+      - name: Compile with warnings as errors
+        run: gradle -p minecraft-plugins build
+
+  luau:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: StyLua format check
+        run: npx --yes @johnnymorganz/stylua-bin@2.0.2 --check lanternline
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source /repo -v
