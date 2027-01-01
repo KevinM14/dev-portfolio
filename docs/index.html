@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KevinM14, software developer</title>
+    <meta name="description" content="AI tools, game systems and web apps by KevinM14, with live demos you can try." />
+    <meta name="theme-color" content="#10312b" />
+    <meta property="og:title" content="KevinM14, software developer" />
+    <meta property="og:description" content="AI tools, game systems and web apps, with live demos you can try." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kevinm14.github.io/dev-portfolio/" />
+    <meta property="og:image" content="https://kevinm14.github.io/dev-portfolio/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="intro">
+      <h1>KevinM14</h1>
+      <div>
+        <p>I'm a software developer. I build AI tools, multiplayer game systems and web apps.</p>
+        <p><a href="#projects">See my projects</a> or <a href="https://github.com/KevinM14">find me on GitHub</a>.</p>
+      </div>
+    </header>
+    <main>
+      <div class="world">
+        <canvas id="map" tabindex="0" role="application" aria-label="Map of villagers walking between lanterns. Use the arrow keys to move and Space to add or remove a wall." aria-describedby="map-status"></canvas>
+        <div class="caption">
+          <p>Draw walls on the map and the villagers will find another way. <span id="map-status" role="status"></span></p>
+          <div><button id="clear" type="button">Clear walls</button><button id="pause" type="button">Pause</button></div>
+        </div>
+      </div>
+
+      <section aria-labelledby="demos-title">
+        <h2 id="demos-title">Try to break these</h2>
+        <div class="demos">
+          <article>
+            <h3>AI that survives an outage</h3>
+            <p>Turn a provider off and send a message. The router moves on to the next one, and skips the broken one for a while. The providers here are simulated.</p>
+            <fieldset>
+              <legend>Providers online</legend>
+              <label><input type="checkbox" id="up-0" checked /> Gemini</label>
+              <label><input type="checkbox" id="up-1" checked /> Groq</label>
+              <label><input type="checkbox" id="up-2" checked /> Together AI</label>
+            </fieldset>
+            <button id="ask" type="button">Send message</button>
+            <div class="result" aria-live="polite"><ol id="trace"></ol><p id="reply">Send a message to see who answers.</p></div>
+            <p class="source"><a href="https://github.com/KevinM14/dev-portfolio/blob/main/docs/js/fallback.js">Read the router code</a></p>
+          </article>
+          <article>
+            <h3>A server that can't be spammed</h3>
+            <p>Click as fast as you can. You get a burst of 8 requests, then 2 more each second. Anything above that is blocked.</p>
+            <div class="bucket" id="bucket" aria-hidden="true"></div>
+            <button id="request" type="button">Send request</button>
+            <p class="counts" id="counts" role="status">0 allowed, 0 blocked</p>
+            <p class="source"><a href="https://github.com/KevinM14/dev-portfolio/blob/main/docs/js/rate-limiter.js">Read the limiter code</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="projects">
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/celina">C.E.L.I.N.A</a></h3><p>A personal AI assistant with voice, memory, a coding studio and a browser it can drive.</p><span>Python, Flask, JavaScript</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/minecraft-plugins">Minecraft plugins</a></h3><p>More than 40 server plugins, from a diamond bank to AI companions, for Java and Bedrock players.</p><span>Java, Paper, Gradle</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/whispervale">Whispervale</a></h3><p>A multiplayer RPG server that checks every move and sends 20 updates a second.</p><span>Python, asyncio, websockets</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/crew-attendance-pwa">Crew Attendance</a></h3><p>A clock-in app in English and Spanish, with worker and admin portals.</p><span>JavaScript, Cloudflare, Supabase</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/aegis-assistant">Aegis Assistant</a></h3><p>A desktop assistant that answers from your PDFs and switches models when one fails.</p><span>Python, Flask, Tauri</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/lanternline">Lanternline</a></h3><p>A co-op Roblox survival game about keeping the fires lit until dawn.</p><span>Luau, Rojo</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/lantern-and-ladle">Lantern and Ladle</a></h3><p>A night market tycoon game with its own loop and sprite renderer, and no engine.</p><span>JavaScript, Canvas</span></li>
+          <li><h3><a href="https://github.com/KevinM14/dev-portfolio/tree/main/review-hub">Review Hub</a></h3><p>Local business reviews, with an AI summary of what customers like and dislike.</p><span>Python, Flask, SQLAlchemy</span></li>
+        </ul>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">I'm looking for a developer role</h2>
+        <p>If my work fits what your team is building, <a href="https://github.com/KevinM14">reach me through GitHub</a>.</p>
+      </section>
+    </main>
+    <footer>© KevinM14. All rights reserved.</footer>
+  </body>
+</html>
