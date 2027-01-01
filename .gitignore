@@ -1,0 +1,47 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets/
+credentials*.json
+service-account*.json
+.dev.vars
+.wrangler/
+
+# Logs
+*.log
+logs/
+
+# Build output
+build/
+dist/
+out/
+target/
+.gradle/
+*.class
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+src-tauri/target/
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Editor / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
