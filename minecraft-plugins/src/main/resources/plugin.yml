@@ -1,0 +1,14 @@
+name: NanoSuitSample
+version: 0.1.0
+main: dev.sample.nanosuit.NanoSuitPlugin
+api-version: "1.21"
+author: KevinM14
+description: Sample nanotech armor suit with energy-based modes.
+commands:
+  suit:
+    description: Toggle your nanotech suit or switch its mode.
+    usage: /suit <on|off|mode <armor|speed|cloak>|status>
+    permission: nanosuit.use
+permissions:
+  nanosuit.use:
+    default: true
