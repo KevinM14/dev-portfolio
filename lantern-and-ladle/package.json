@@ -1,0 +1,8 @@
+{
+  "name": "lantern-and-ladle-sample",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cozy night market food cart tycoon game sample.",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,9 @@
+# Cloudflare Workers config. No account ID here: wrangler reads it from your
+# own login (`npx wrangler login`) or the CLOUDFLARE_ACCOUNT_ID env var.
+name = "lantern-and-ladle"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
